@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shubham Yadav — B.Tech CSE student & Aspiring Data Analyst specializing in SQL, C++, Python, and database technologies. Explore my projects, skills, and certifications.">
+    <meta name="keywords"
+        content="Shubham Yadav, Shubh, Aspiring Data Analyst, SQL Developer, Portfolio, Web Developer, B.Tech CSE, Chandigarh University">
+    <meta name="author" content="Shubham Yadav">
+    <meta property="og:title" content="Shubham Yadav — Aspiring Data Analyst Portfolio">
+    <meta property="og:description"
+        content="B.Tech CSE Student | Aspiring Data Analyst | SQL & Backend Enthusiast. Explore my work, skills, and projects.">
+    <meta property="og:type" content="website">
+    <title>Shubham Yadav — Aspiring Data Analyst Portfolio</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <span class="loader-text">S</span>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>Shubh<span class="logo-bracket"> /&gt;</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-image" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="image-glow"></div>
+                <img src="profile.png" alt="Shubham Yadav — Database Engineer" class="profile-pic">
+            </div>
+            <div class="hero-text" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Shubham Yadav</h1>
+                <h2 class="hero-title">Aspiring Data Analyst | <span class="accent">SQL &amp; Backend Enthusiast</span>
+                </h2>
+                <p class="hero-tagline" id="heroTagline"></p>
+                <script>
+                    (function () {
+                        var el = document.getElementById('heroTagline');
+                        var taglines = [
+                            'B.Tech CSE student focused on database systems.',
+                            'Transforming data into meaningful insights and efficient systems.',
+                            'Strong foundation in C++ and web technologies.',
+                            'Proficient in SQL, Power BI, Python, and MongoDB.'
+                        ];
+                        var ti = 0, ci = 0, del = false;
+                        function type() {
+                            var t = taglines[ti];
+                            if (del) { ci--; } else { ci++; }
+                            el.textContent = t.substring(0, ci);
+                            var d = del ? 30 : 60;
+                            if (!del && ci === t.length) { d = 2000; del = true; }
+                            else if (del && ci === 0) { del = false; ti = (ti + 1) % taglines.length; d = 400; }
+                            setTimeout(type, d);
+                        }
+                        setTimeout(type, 1500);
+                    })();
+                </script>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> View Projects
+                    </a>
+                    <a href="resume.pdf" download class="btn btn-outline">
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://www.linkedin.com/in/shubham-yadav1232/" target="_blank" rel="noopener"
+                        aria-label="LinkedIn" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/shubhamyadav1232" target="_blank" rel="noopener" aria-label="GitHub"
+                        class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="mailto:shubh246436@gmail.com" aria-label="Email" class="social-icon"><i
+                            class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/shubh_94655" target="_blank" rel="noopener"
+                        aria-label="Instagram" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About <span class="accent">Me</span></h2>
+            <div class="about-grid">
+                <div class="about-content" data-aos="fade-right" data-aos-delay="200">
+                    <p>I'm a dedicated <strong>fourth-year B.Tech CSE student</strong> at <strong>Chandigarh
+                            University</strong> with a strong foundation in <strong>SQL, C++, Excel, and
+                            JavaScript</strong>. My primary focus is on <strong>Data Analytics, Database Management, and
+                            Business Intelligence</strong>, where I transform raw data into actionable insights that
+                        support data-driven decision making.</p>
+
+                    <p>Proficient in <strong>SQL, MySQL, MongoDB, Excel, and Power BI</strong>, I have hands-on
+                        experience in <strong>data cleaning, data modeling, writing complex queries, joins,
+                            aggregations, and performance optimization</strong>. I specialize in extracting meaningful
+                        patterns from structured datasets and presenting them through interactive dashboards.</p>
+
+                    <p>I developed a <strong>Sales Analysis Dashboard</strong> using <strong>Power BI and SQL</strong>,
+                        where I analyzed revenue trends, regional performance, customer segmentation, and product
+                        profitability. This project demonstrates my ability to connect databases, perform data
+                        transformation, and create dynamic visual reports for business insights.</p>
+
+                    <p>My growing interest in <strong>Data Analytics and Business Intelligence</strong> drives me to
+                        continuously improve my analytical thinking, database expertise, and visualization skills to
+                        solve real-world business problems efficiently.</p>
+
+                    <p>My fitness discipline — consistency, precision, and continuous improvement — mirrors how I
+                        approach data and systems: <strong>analytical, structured, and performance-focused</strong>.</p>
+                </div>
+                <div class="about-stats" data-aos="fade-left" data-aos-delay="400">
+                    <div class="stat-card glass-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Projects Built</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Technologies</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Certifications</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Passion for Code</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">My <span class="accent">Skills</span></h2>
+            <div class="skills-grid">
+                <!-- Programming -->
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-category-icon"><i class="fas fa-code"></i></div>
+                    <h3>Programming</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fas fa-copyright"></i> C</span>
+                        <span class="skill-chip"><i class="fab fa-copyright"></i> C++</span>
+                        <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-chip"><i class="fab fa-js-square"></i> JavaScript</span>
+                    </div>
+                </div>
+                <!-- Web Technologies -->
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-category-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Technologies</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="skill-chip"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="skill-chip"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                        <span class="skill-chip"><i class="fas fa-plug"></i> RESTful APIs</span>
+                    </div>
+                </div>
+                <!-- Database -->
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="skill-category-icon"><i class="fas fa-server"></i></div>
+                    <h3>Database</h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fas fa-database"></i> MySQL</span>
+                        <span class="skill-chip"><i class="fas fa-leaf"></i> MongoDB</span>
+                    </div>
+                </div>
+                <!-- Tools & Concepts -->
+                <div class="skill-category glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="skill-category-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Tools </h3>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="skill-chip"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="skill-chip"><i class="fas fa-laptop-code"></i> VS Code</span>
+                        <span class="skill-chip"><i class="fas fa-graph"></i> PowerBi</span>
+                        <span class="skill-chip"><i class="fas fa-project-diagram"></i> OOP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">My <span class="accent">Projects</span></h2>
+            <div class="projects-grid">
+                <!-- FitGenius Hub -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-image">
+                        <div class="project-image-placeholder">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <span class="project-tag">Web</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>ShubhFitPro</h3>
+                        <p>Built a responsive fitness tracking web app using HTML, CSS, and JavaScript with Supabase
+                            integration. Enables users to store and monitor workout progress with real-time data updates
+                            and smooth performance.</p>
+                        <div class="project-tech">
+                            <span>HTML5</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>API
+                                Integration</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://shubh-fit-pro.vercel.app/" class="btn btn-sm btn-primary"><i
+                                    class="fas fa-external-link-alt"></i> Live
+                                Demo</a>
+                            <a href="https://github.com/shubhamyadav1232" class="btn btn-sm btn-outline" target="_blank"
+                                rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Sales Analysis Dashboard -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-image">
+                        <div class="project-image-placeholder">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <span class="project-tag">Data</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Sales Analysis Dashboard</h3>
+                        <p>Interactive Business Intelligence dashboard built using SQL and Power BI to analyze sales
+                            performance data. The project focuses on revenue trends, regional performance, customer
+                            segmentation, product profitability, and KPI tracking. Implemented data cleaning,
+                            transformation, complex SQL queries, and data modeling to generate actionable business
+                            insights.</p>
+                        <div class="project-tech">
+                            <span>Power BI</span><span>SQL</span><span>MySQL</span><span>Excel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/shubhamyadav1232" class="btn btn-sm btn-primary" target="_blank"
+                                rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- HydraFit -->
+                <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-image">
+                        <div class="project-image-placeholder">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <span class="project-tag">PWA</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>HydraFit</h3>
+                        <p>Smart Hydration Reminder PWA that tracks daily water intake, sends intelligent reminders, and
+                            provides weather-based hydration suggestions. Built with offline-first service worker
+                            architecture.</p>
+                        <div class="project-tech">
+                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PWA</span><span>Service
+                                Workers</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://hydra-fit.vercel.app/" class="btn btn-sm btn-primary"><i
+                                    class="fas fa-external-link-alt"></i> Live
+                                Demo</a>
+                            <a href="https://github.com/shubhamyadav1232" class="btn btn-sm btn-outline" target="_blank"
+                                rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section section-alt" id="certifications">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">My <span class="accent">Certifications</span></h2>
+            <div class="certs-grid">
+                <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cert-icon"><i class="fas fa-table"></i></div>
+                    <h3>SQL: A Practical Introduction for Querying Databases</h3>
+                    <p class="cert-issuer">IBM</p>
+                    <p class="cert-desc">Practical SQL querying, database management, and data analysis techniques.</p>
+                    <a href="SQL.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See Certificate</a>
+                </div>
+                <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="cert-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Power BI Fundamentals and Data Modeling</h3>
+                    <p class="cert-issuer">Microsoft</p>
+                    <p class="cert-desc">Data visualization, dashboard creation, and data modeling with Power BI.</p>
+                    <a href="PBi.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See Certificate</a>
+                </div>
+                <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cert-icon"><i class="fas fa-chart-line""></i></div>
+                    <h3>Data Analytics and Machine Learning for Big Data</h3>
+                    <p class=" cert-issuer">Microsoft</p>
+                            <p class="cert-desc">Big data analytics, machine learning fundamentals, and data-driven
+                                decision
+                                making.</p>
+                            <a href="DA.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See
+                                Certificate</a>
+                    </div>
+                    <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="250">
+                        <div class="cert-icon"><i class="fas fa-database"></i></div>
+                        <h3>Oracle Database Platform</h3>
+                        <p class="cert-issuer">LearnQuest</p>
+                        <p class="cert-desc">Oracle database architecture, administration, and SQL development.</p>
+                        <a href="ODB.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See Certificate</a>
+                    </div>
+                    <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="cert-icon"><i class="fas fa-cloud"></i></div>
+                        <h3>Introduction to Cloud Computing</h3>
+                        <p class="cert-issuer">Infosys</p>
+                        <p class="cert-desc">Cloud computing fundamentals, deployment models, and cloud service
+                            architectures.</p>
+                        <a href="CC.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See Certificate</a>
+                    </div>
+                    <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="350">
+                        <div class="cert-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>Natural Language Processing for Developers</h3>
+                        <p class="cert-issuer">Infosys</p>
+                        <p class="cert-desc">NLP techniques, text processing, and building language-aware applications.
+                        </p>
+                        <a href="NLP.pdf" class="btn btn-sm btn-outline"><i class="fas fa-eye"></i> See Certificate</a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section class="section" id="resume">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">My <span class="accent">Resume</span></h2>
+            <div class="resume-content" data-aos="fade-up" data-aos-delay="200">
+                <div class="resume-card glass-card">
+                    <div class="resume-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h3>Shubham Yadav — Aspiring Data Analyst</h3>
+                    <p>A final-year B.Tech CSE student at Chandigarh University specializing in data analytics and
+                        database systems. Skilled in SQL, Power BI, Excel, and MongoDB, with a strong ability to analyze
+                        data and generate actionable insights.</p>
+                    <div class="resume-highlights">
+                        <div class="resume-highlight"><i class="fas fa-check-circle"></i> B.Tech CSE — Chandigarh
+                            University</div>
+                        <div class="resume-highlight"><i class="fas fa-check-circle"></i> SQL, Excel & Power BI</div>
+                        <div class="resume-highlight"><i class="fas fa-check-circle"></i> Data Cleaning, Transformation
+                        </div>
+                        <div class="resume-highlight"><i class="fas fa-check-circle"></i> MongoDB & Database Management
+                        </div>
+                    </div>
+                    <a href="resume.pdf" download class="btn btn-primary btn-lg">
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In <span class="accent">Touch</span></h2>
+            <div class="contact-grid">
+                <div class="contact-form-wrapper" data-aos="fade-right" data-aos-delay="200">
+                    <form class="contact-form glass-card" action="https://formspree.io/f/xkoveveq" method="POST">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" name="name" placeholder="Shubh Yadav" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Your Email</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="shubh@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" placeholder="Your message..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-links" data-aos="fade-left" data-aos-delay="400">
+                    <h3>Let's Connect</h3>
+                    <p>Feel free to reach out through any of these platforms. I'm always open to discussing new
+                        projects, creative ideas, or opportunities.</p>
+                    <div class="contact-items">
+                        <a href="https://www.linkedin.com/in/shubham-yadav1232/" target="_blank" rel="noopener"
+                            class="contact-item glass-card">
+                            <i class="fab fa-linkedin-in"></i>
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <span>shubham-yadav1232</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/shubhamyadav1232" target="_blank" rel="noopener"
+                            class="contact-item glass-card">
+                            <i class="fab fa-github"></i>
+                            <div>
+                                <strong>GitHub</strong>
+                                <span>shubhamyadav1232</span>
+                            </div>
+                        </a>
+                        <a href="mailto:shubh246436@gmail.com" class="contact-item glass-card">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <span>shubh246436@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/shubh_94655" target="_blank" rel="noopener"
+                            class="contact-item glass-card">
+                            <i class="fab fa-instagram"></i>
+                            <div>
+                                <strong>Instagram</strong>
+                                <span>Follow me</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="#hero" class="footer-logo">
+                    <span class="logo-bracket">&lt;</span>Shubh<span class="logo-bracket"> /&gt;</span>
+                </a>
+                <p class="footer-text">Built with ❤️ by ShubhamYadav</p>
+                <p class="footer-copyright">&copy; 2026 Shubh. All rights reserved.</p>
+            </div>
+        </div>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(function (reg) {
+                        console.log('Service Worker registered:', reg.scope);
+                    })
+                    .catch(function (err) {
+                        console.log('Service Worker registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
